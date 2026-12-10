@@ -1,56 +1,172 @@
-# Welcome to your Expo app 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# 🌿 Meu Rolê
 
-## Get started
+Aplicativo mobile desenvolvido com React Native e Expo para registrar e organizar lugares visitados, guardando informações e lembranças de cada experiência.
 
-1. Install dependencies
+## 📱 Sobre o projeto
 
-   ```bash
-   npm install
-   ```
+O Meu Rolê permite que o usuário cadastre lugares que visitou, adicione descrições e fotos, registre sua localização e consulte a temperatura atual do local por meio de uma API externa.
 
-2. Start the app
+O projeto foi desenvolvido como atividade acadêmica, com integração entre interface mobile, backend, banco de dados, API externa e recursos nativos do dispositivo.
 
-   ```bash
-   npx expo start
-   ```
+## ✨ Funcionalidades
 
-In the output, you'll find options to open the app in a
+- Cadastro de lugares visitados.
+- Seleção de categoria: Praia, Natureza, Restaurante, Turismo ou Outro.
+- Adição de descrição.
+- Captura de fotos pela câmera.
+- Seleção de imagens da galeria.
+- Captura da localização atual por GPS.
+- Consulta da temperatura atual do local.
+- Listagem dos lugares cadastrados.
+- Filtro de lugares por categoria.
+- Exclusão de registros.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🛠️ Tecnologias utilizadas
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Aplicativo mobile
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- Expo Image Picker
+- Expo Location
 
-## Get a fresh project
+### Backend
+- Node.js
+- Express
+- JavaScript
+- SQLite
+- API REST
 
-When you're ready, run:
+### API externa
+- Open-Meteo: consulta da temperatura atual com base nas coordenadas geográficas.
 
-```bash
-npm run reset-project
+### Ferramentas
+- Visual Studio Code
+- Git e GitHub
+- Expo Go
+
+## 🏗️ Arquitetura
+
+O projeto possui três partes principais:
+
+1. **Frontend:** aplicativo mobile desenvolvido com React Native e Expo, responsável pela interface e interação com o usuário.
+2. **Backend:** API desenvolvida com Node.js e Express, responsável por receber as requisições e realizar operações com os dados.
+3. **Banco de dados:** SQLite, utilizado para armazenar os lugares cadastrados.
+
+O aplicativo também consome a API externa Open-Meteo para obter a temperatura atual do local informado.
+
+## 📂 Estrutura do projeto
+
+```text
+MeuRole/
+├── backend/
+│   ├── database.js
+│   ├── server.js
+│   └── package.json
+├── src/
+│   ├── app/
+│   │   ├── index.tsx
+│   │   ├── explore.tsx
+│   │   ├── add.tsx
+│   │   └── _layout.tsx
+│   ├── components/
+│   └── services/
+│       └── api.ts
+├── assets/
+├── app.json
+├── package.json
+└── README.md
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## ⚙️ Como executar o projeto
 
-### Other setup steps
+### 1. Pré-requisitos
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- Node.js instalado.
+- npm instalado.
+- Expo Go instalado no celular.
+- Computador e celular conectados à mesma rede Wi-Fi.
 
-## Learn more
+### 2. Clonar o repositório
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+git clone https://github.com/Gessica522/MeuRol-.git
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Entre na pasta:
 
-## Join the community
+```bash
+cd MeuRol-
+```
 
-Join our community of developers creating universal apps.
+### 3. Instalar as dependências do aplicativo
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Na pasta principal do projeto, execute:
+
+```bash
+npm install
+```
+
+### 4. Configurar o endereço da API
+
+Abra o arquivo:
+
+```text
+src/services/api.ts
+```
+
+Configure o endereço IP do computador na rede local:
+
+```typescript
+import { Platform } from 'react-native';
+
+const API_URL = Platform.OS === 'web'
+  ? 'http://localhost:3000'
+  : 'http://SEU_IP:3000';
+
+export default API_URL;
+```
+
+Substitua `SEU_IP` pelo endereço IPv4 do computador.
+
+### 5. Instalar as dependências do backend
+
+Abra outro terminal na pasta principal e execute:
+
+```bash
+cd backend
+npm install
+```
+
+### 6. Iniciar o backend
+
+Ainda dentro da pasta `backend`, execute:
+
+```bash
+node server.js
+```
+
+O servidor será iniciado na porta 3000. O banco SQLite e a tabela serão criados automaticamente quando necessário.
+
+### 7. Iniciar o aplicativo
+
+Em outro terminal, volte para a pasta principal do projeto:
+
+```bash
+cd ..
+npx expo start
+```
+
+Escaneie o QR Code com o Expo Go para abrir o aplicativo no celular.
+
+**Importante:** mantenha o backend e o Expo em execução enquanto estiver utilizando o aplicativo.
+
+## 🌡️ API externa
+
+O projeto utiliza a API [Open-Meteo](https://open-meteo.com/) para consultar a temperatura atual de acordo com as coordenadas geográficas capturadas pelo dispositivo.
+
+## 👩‍💻 Desenvolvimento
+
+Projeto acadêmico desenvolvido para demonstrar a integração entre aplicativo mobile, backend, banco de dados, consumo de API externa e recursos nativos do dispositivo.
